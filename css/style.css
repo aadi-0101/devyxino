@@ -213,3 +213,7 @@ html.loading .loader,.loader.out{display:flex}
 @keyframes l-rise{50%{transform:translate(2.5px,-2.5px)}}
 @keyframes l-up{from{opacity:0;transform:translateY(22px) rotate(8deg)}to{opacity:1;transform:none}}
 @keyframes l-fail{to{visibility:hidden}}
+
+/* coming soon badge */
+.soon{display:inline-block;margin-top:14px;padding:4px 14px;border:1px dashed var(--line);border-radius:30px;color:var(--gold);font:600 .9rem Manrope,system-ui,sans-serif;text-shadow:none}
+h4 .soon{margin:0 0 0 6px;padding:1px 10px;font-size:.75rem;vertical-align:middle}

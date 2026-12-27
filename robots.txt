@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://devyxino.netlify.app/sitemap.xml

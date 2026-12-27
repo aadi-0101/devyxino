@@ -42,6 +42,18 @@
   if (data.testimonials?.length) $("reviews").replaceChildren(...data.testimonials.map(t => el("figure", { className: "card" },
     el("blockquote", { textContent: t.quote }), el("figcaption", { textContent: [t.name, t.role].filter(Boolean).join(", ") }))));
 
+  // projects with more than one screenshot: click the image to see the next one
+  (data.projects || []).forEach((p, i) => {
+    const img = p.images?.length > 1 && $("projects").children[i]?.querySelector("img");
+    if (!img) return;
+    let n = 0;
+    const next = () => { img.src = p.images[n = (n + 1) % p.images.length]; };
+    Object.assign(img, { tabIndex: 0, title: "Click for the next screenshot" });
+    img.style.cursor = "pointer";
+    img.addEventListener("click", next);
+    img.addEventListener("keydown", e => { if (e.key === "Enter") next(); });
+  });
+
   // floating CTA hides over the hero, the contact form and the footer
   const float = document.querySelector(".float"), seen = new Set();
   const fo = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); float.classList.toggle("hide", seen.size > 0); });
