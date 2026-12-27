@@ -1,0 +1,11 @@
+# DEVYXINO
+
+> Website design and development studio in India: business websites, portfolios, online stores and 3D or animated web experiences. Digital marketing, promo video editing and graphic designing are coming soon.
+
+Contact: WhatsApp or phone +91 90270 82856. Replies within 24 hours.
+
+## Pages
+- [Home](https://devyxino.netlify.app/): services, process and work
+- [About](https://devyxino.netlify.app/about.html): the studio and how it works
+- [Contact](https://devyxino.netlify.app/contact.html): get a free quote
+- [Privacy Policy](https://devyxino.netlify.app/privacy.html): how information is handled
