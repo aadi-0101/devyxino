@@ -1,8 +1,14 @@
 /* Background: drifting smoke (time) + glowing light waves (driven by scroll). Plain WebGL, no library. */
 (() => {
   const cv = document.getElementById("bg");
-  const gl = cv.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
+  const opts = { alpha: false, antialias: false, powerPreference: "low-power" };
+  let gl = cv.getContext("webgl", { ...opts, failIfMajorPerformanceCaveat: true });
+  // no graphics hardware: animating on the CPU freezes the page, so draw one still frame instead
+  const slow = !gl;
+  if (!gl) gl = cv.getContext("webgl", opts);
   if (!gl) return;
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  window.softGPU = slow || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
   const low = matchMedia("(pointer: coarse)").matches || innerWidth <= 900;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
@@ -50,5 +56,5 @@
   };
   size(); draw(0); cv.classList.add("on");
   addEventListener("resize", () => { size(); draw(last); });
-  if (!calm) requestAnimationFrame(loop);
+  if (!calm && !window.softGPU) requestAnimationFrame(loop);
 })();

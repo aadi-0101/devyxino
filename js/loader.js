@@ -20,7 +20,7 @@
     if (done) return; done = true;
     try { sessionStorage.setItem("devyx-seen", "1"); } catch (err) {}
     const hit = e && e.clientX ? [e.clientX, e.clientY] : null;
-    try { if (document.hidden) throw 0; shatter(box, hit); box.remove(); }
+    try { if (document.hidden || window.softGPU) throw 0; shatter(box, hit); box.remove(); }
     catch (err) { box.classList.add("out"); setTimeout(() => box.remove(), 500); }
     root.classList.remove("loading");
   };

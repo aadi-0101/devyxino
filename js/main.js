@@ -71,7 +71,7 @@
 
   // 3D models load after the page, and are skipped on devices that would struggle
   const net = navigator.connection || {};
-  const skip3D = matchMedia("(prefers-reduced-motion: reduce)").matches || net.saveData || /2g|3g/.test(net.effectiveType || "") ||
+  const skip3D = window.softGPU || matchMedia("(prefers-reduced-motion: reduce)").matches || net.saveData || /2g|3g/.test(net.effectiveType || "") ||
     (navigator.deviceMemory || 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 2;
   if (skip3D) return;
   const load = src => new Promise((ok, no) => document.head.append(el("script", { src, onload: ok, onerror: no })));
