@@ -217,3 +217,5 @@ html.loading .loader,.loader.out{display:flex}
 /* coming soon badge */
 .soon{display:inline-block;margin-top:14px;padding:4px 14px;border:1px dashed var(--line);border-radius:30px;color:var(--gold);font:600 .9rem Manrope,system-ui,sans-serif;text-shadow:none}
 h4 .soon{margin:0 0 0 6px;padding:1px 10px;font-size:.75rem;vertical-align:middle}
+
+.faq{margin-bottom:12px}.faq summary{cursor:pointer;font-weight:600}.faq p{margin:12px 0 0}
