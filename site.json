@@ -1,0 +1,59 @@
+{
+  "url": "https://devyxino.netlify.app/",
+  "phone": "919027082856",
+  "phoneText": "+91 90270 82856",
+  "gaId": "G-0GH8QTGM9S",
+  "email": "",
+  "social": {
+    "instagram": "https://www.instagram.com/devyxino",
+    "facebook": "https://www.facebook.com/share/1D2hADWZbd/",
+    "linkedin": "https://www.linkedin.com/in/aditya-t-6956a9401"
+  },
+  "projects": [
+    {
+      "title": "DEVYXINO studio website",
+      "summary": "Our own site: responsive layout, scroll-driven light waves and live 3D.",
+      "image": "assets/img/3d-web.webp",
+      "alt": "DEVYXINO studio website project preview",
+      "size": 640
+    }
+  ],
+  "testimonials": [],
+  "logo": {
+    "d": "M8 5h12c22 0 22 30 0 30H8",
+    "arrow": "M4 30l20-18m-11 0h11v11"
+  },
+  "breakpoint": 900,
+  "services": [
+    {
+      "id": "web",
+      "name": "Website development",
+      "short": "Websites",
+      "soon": false
+    },
+    {
+      "id": "marketing",
+      "name": "Digital marketing",
+      "short": "Marketing",
+      "soon": true
+    },
+    {
+      "id": "video",
+      "name": "Promo video editing",
+      "short": "Promo video",
+      "soon": true
+    },
+    {
+      "id": "design",
+      "name": "Graphic designing",
+      "short": "Design",
+      "soon": true
+    }
+  ],
+  "replyTime": "24 hours",
+  "colors": {
+    "facebook": "#1877F2",
+    "linkedin": "#2e8bff",
+    "whatsapp": "#25D366"
+  }
+}

@@ -1,0 +1,8 @@
+<footer class="wrap" id="foot">
+  <div class="f-brand"><a class="logo" href="{{homeTop}}">{{>logo.html}}</a><p>Dream. Create. Grow.</p><div class="socials">{{socials}}</div></div>
+  <div class="f-col"><h2>Services</h2>{{serviceLinks}}</div>
+  <div class="f-col"><h2>Company</h2><a href="about.html">About</a><a href="{{home}}#process">Process</a><a href="{{home}}#work">Work</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a></div>
+  <div class="f-col" id="foot-contact"><h2>Contact</h2><a href="tel:+{{phone}}">{{phoneText}}</a><a class="with-ico" href="https://wa.me/{{phone}}" target="_blank" rel="noopener"><svg class="ico" fill="{{color_whatsapp}}" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>{{emailFoot}}</div>
+  <p class="f-copy">© <span data-year></span> DEVYXINO. All rights reserved.</p>
+  <script>document.querySelector("[data-year]").textContent = new Date().getFullYear();</script>
+</footer>

@@ -5,6 +5,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>About Us | DEVYXINO</title>
 <meta name="description" content="About DEVYXINO, a studio that designs and builds business websites, portfolios and online stores.">
+<script>
+/* Device checks, written once. Inline in <head>, so every script can rely on it. */
+window.device = {
+  small: matchMedia("(pointer: coarse)").matches || innerWidth <= 900,
+  calm: matchMedia("(prefers-reduced-motion: reduce)").matches,
+  off3d: false,
+  get softGPU() {                          // true when there is no real graphics hardware
+    if (this.gpu === undefined) {
+      const c = document.createElement("canvas");
+      const fast = c.getContext("webgl", { failIfMajorPerformanceCaveat: true });
+      const gl = fast || document.createElement("canvas").getContext("webgl");
+      const info = gl && gl.getExtension("WEBGL_debug_renderer_info");
+      this.gpu = !fast || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    }
+    return this.gpu;
+  },
+  no3d(reason, err) {                      // the one way to say "3D will not show", so the intro stops waiting
+    this.off3d = true;
+    console.warn("3D off: " + reason, err || "");
+    document.dispatchEvent(new Event("hero3d"));
+  }
+};
+</script>
 <meta name="theme-color" content="#0a0806">
 <link rel="canonical" href="https://devyxino.netlify.app/about.html">
 <meta property="og:type" content="website">
@@ -12,9 +36,9 @@
 <meta property="og:description" content="About DEVYXINO, a studio that designs and builds business websites, portfolios and online stores.">
 <meta property="og:url" content="https://devyxino.netlify.app/about.html">
 <meta property="og:image" content="https://devyxino.netlify.app/assets/img/og.jpg">
-<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=2">
-<script src="js/bg.js?v=2" defer></script>
+<link rel="icon" href="assets/icons/favicon.svg?v=e780bff6" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=a1f898b4">
+<script src="js/bg.js?v=5a83364f" defer></script>
 <!-- ga --><script async src="https://www.googletagmanager.com/gtag/js?id=G-0GH8QTGM9S"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-0GH8QTGM9S")</script><!-- /ga -->
 </head>
@@ -33,9 +57,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="logo" href="./" aria-label="DEVYXINO home"><svg width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="#e8b12f" stroke-width="5" aria-hidden="true"><path d="M8 5h12c22 0 22 30 0 30H8"/><path d="M4 30l20-18m-11 0h11v11"/></svg>DEVYXINO</a>
-  <nav aria-label="Main">
-    <a href="./#services">Services</a><a href="./#work">Work</a><a href="about.html">About</a>
-    <a class="btn small" href="contact.html">Contact</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="./#services">Services</a><a href="./#process">Process</a><a href="./#work">Work</a><a href="about.html">About</a>
+    <a class="btn small" href="./#contact">Get a free quote</a>
   </nav>
 </header>
 <main id="main" class="wrap">
@@ -53,30 +78,14 @@
 </main>
 <footer class="wrap" id="foot">
   <div class="f-brand"><a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="#e8b12f" stroke-width="5" aria-hidden="true"><path d="M8 5h12c22 0 22 30 0 30H8"/><path d="M4 30l20-18m-11 0h11v11"/></svg>DEVYXINO</a><p>Dream. Create. Grow.</p><div class="socials">
-
-    <a class="social" href="https://www.instagram.com/devyxino?jplx=eW8yMzE5cmk1M3Yw" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
-        <svg class="ico" fill="url(#igfill)">
-            <use href="#i-instagram"/>
-        </svg>
-    </a>
-
-    <a class="social" href="https://www.facebook.com/share/1D2hADWZbd/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
-        <svg class="ico" fill="#1877F2">
-            <use href="#i-facebook"/>
-        </svg>
-    </a>
-
-    <a class="social" href="https://www.linkedin.com/in/aditya-t-6956a9401?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
-        <svg class="ico" fill="#2e8bff">
-            <use href="#i-linkedin"/>
-        </svg>
-    </a>
-
-</div></div>
+    <a class="social" href="https://www.instagram.com/devyxino" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><svg class="ico" fill="url(#igfill)"><use href="#i-instagram"/></svg></a>
+    <a class="social" href="https://www.facebook.com/share/1D2hADWZbd/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><svg class="ico" fill="#1877F2"><use href="#i-facebook"/></svg></a>
+    <a class="social" href="https://www.linkedin.com/in/aditya-t-6956a9401" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg class="ico" fill="#2e8bff"><use href="#i-linkedin"/></svg></a></div></div>
   <div class="f-col"><h2>Services</h2><a href="./#web">Website development</a><a href="./#marketing">Digital marketing (soon)</a><a href="./#video">Promo video editing (soon)</a><a href="./#design">Graphic designing (soon)</a></div>
   <div class="f-col"><h2>Company</h2><a href="about.html">About</a><a href="./#process">Process</a><a href="./#work">Work</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a></div>
   <div class="f-col" id="foot-contact"><h2>Contact</h2><a href="tel:+919027082856">+91 90270 82856</a><a class="with-ico" href="https://wa.me/919027082856" target="_blank" rel="noopener"><svg class="ico" fill="#25D366" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a></div>
-  <p class="f-copy">© 2026 DEVYXINO. All rights reserved.</p>
+  <p class="f-copy">© <span data-year></span> DEVYXINO. All rights reserved.</p>
+  <script>document.querySelector("[data-year]").textContent = new Date().getFullYear();</script>
 </footer>
 </body>
 </html>

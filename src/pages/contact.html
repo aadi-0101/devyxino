@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contact Us | DEVYXINO</title>
+<meta name="description" content="Contact DEVYXINO on WhatsApp or by phone at {{phoneText}} for a free website quote.">
+<script>
+{{>device.js}}</script>
+<meta name="theme-color" content="#0a0806">
+<link rel="canonical" href="{{url}}contact.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact Us | DEVYXINO">
+<meta property="og:description" content="Contact DEVYXINO on WhatsApp or by phone at {{phoneText}} for a free website quote.">
+<meta property="og:url" content="{{url}}contact.html">
+<meta property="og:image" content="{{url}}assets/img/og.jpg">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/bg.js" defer></script>
+<style>
+.c-art{position:absolute;inset:0;width:100%;height:100%}
+.c-float{animation:float 6s ease-in-out infinite}
+.c-late{animation-delay:-3s}
+</style>
+{{>analytics.html}}</head>
+<body>
+{{>symbols.html}}<canvas id="bg" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+{{>header.html}}<main id="main" class="wrap split hero">
+  <div class="glass">
+<h1>Contact <em>us</em></h1>
+<p class="lead">Tell us what you need. We reply within {{replyTime}}.</p>
+<h3>DEVYXINO</h3>
+<p>Phone: <a href="tel:+{{phone}}">{{phoneText}}</a><br>Service area: India</p>
+<p class="actions"><a class="btn" href="https://wa.me/{{phone}}" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" href="tel:+{{phone}}">Call us</a></p>
+  </div>
+  <figure class="model">
+    <svg class="c-art" viewBox="0 0 400 400" role="img" aria-label="Phone showing a chat with DEVYXINO, with call and message icons around it">
+      <defs><linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a10"/><stop offset=".35" stop-color="#ffe27a"/><stop offset=".65" stop-color="#e2a826"/><stop offset="1" stop-color="#7a4d0b"/></linearGradient></defs>
+      <g fill="none" stroke="url(#au)" stroke-width="1.5" opacity=".6"><ellipse cx="200" cy="210" rx="185" ry="62" transform="rotate(-18 200 210)"/><ellipse cx="200" cy="210" rx="170" ry="52" transform="rotate(24 200 210)"/></g>
+      <ellipse cx="200" cy="372" rx="120" ry="14" fill="#000" opacity=".6"/>
+      <g class="c-float">
+        <rect x="122" y="40" width="156" height="312" rx="28" fill="#15110d" stroke="url(#au)" stroke-width="5"/>
+        <rect x="170" y="52" width="60" height="12" rx="6" fill="#000"/>
+        <circle cx="149" cy="88" r="11" fill="url(#au)"/><rect x="167" y="80" width="70" height="7" rx="3" fill="#fff"/><rect x="167" y="92" width="42" height="5" rx="2" fill="#6f685d"/>
+        <path d="M136 108h128" stroke="#e8b12f" opacity=".4"/>
+        <rect x="136" y="124" width="98" height="46" rx="14" fill="#2a241d"/><path d="M149 140h70M149 154h46" stroke="#dcdcdc" stroke-width="6" stroke-linecap="round"/>
+        <rect x="164" y="184" width="100" height="46" rx="14" fill="url(#au)"/><path d="M177 200h72M177 214h50" stroke="#160f03" stroke-width="6" stroke-linecap="round"/>
+        <rect x="136" y="244" width="64" height="30" rx="14" fill="#2a241d"/><g fill="#e8b12f"><circle cx="154" cy="259" r="4"/><circle cx="168" cy="259" r="4"/><circle cx="182" cy="259" r="4"/></g>
+        <rect x="136" y="306" width="96" height="28" rx="14" fill="#000" stroke="#e8b12f" stroke-opacity=".5"/><circle cx="251" cy="320" r="14" fill="url(#au)"/><path d="M245 314l14 6-14 6 3-6z" fill="#160f03"/>
+      </g>
+      <g class="c-float c-late">
+        <circle cx="66" cy="132" r="34" fill="#17120d" stroke="url(#au)" stroke-width="3"/>
+        <use href="#i-whatsapp" x="48" y="114" width="36" height="36" fill="{{color_whatsapp}}"/>
+        <circle cx="336" cy="106" r="34" fill="#17120d" stroke="url(#au)" stroke-width="3"/>
+        <path d="M324 92c4-2 8 6 9 9l-5 5c4 8 9 13 17 17l5-5c3 1 11 5 9 9-3 7-9 9-15 7-13-4-23-15-27-27-1-6 1-12 7-15z" fill="url(#au)"/>
+        <circle cx="326" cy="296" r="34" fill="#17120d" stroke="url(#au)" stroke-width="3"/>
+        <g fill="none" stroke="#ffe27a" stroke-width="3.5" stroke-linejoin="round"><rect x="307" y="283" width="38" height="27" rx="4"/><path d="M308 286l18 13 18-13"/></g>
+      </g>
+    </svg>
+  </figure>
+</main>
+{{>footer.html}}</body>
+</html>

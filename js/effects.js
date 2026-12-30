@@ -9,7 +9,7 @@
     if (g) { const r = g.getBoundingClientRect(); g.style.setProperty("--mx", e.clientX - r.left + "px"); g.style.setProperty("--my", e.clientY - r.top + "px"); }
   }, { passive: true });
 
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (device.calm) return;
   const atEnd = () => innerHeight + scrollY >= root.scrollHeight - 2;
   // near the end, stop the browser's own bounce so ours is the only one (pull-to-refresh at the top is unaffected)
   const guard = () => root.classList.toggle("near-end", innerHeight + scrollY > root.scrollHeight - innerHeight);

@@ -1,0 +1,11 @@
+# DEVYXINO
+
+> Website design and development studio in India: business websites, portfolios, online stores and 3D or animated web experiences.{{soonLine}}
+
+Contact: WhatsApp or phone {{phoneText}}. Replies within {{replyTime}}.
+
+## Pages
+- [Home]({{url}}): services, process and work
+- [About]({{url}}about.html): the studio and how it works
+- [Contact]({{url}}contact.html): get a free quote
+- [Privacy Policy]({{url}}privacy.html): how information is handled

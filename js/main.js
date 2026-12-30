@@ -1,4 +1,5 @@
 (() => {
+  const files = document.currentScript.dataset;     // versioned paths written by build.py
   const $ = id => document.getElementById(id);
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(Boolean)); return n; };
   document.documentElement.classList.add("js");
@@ -11,45 +12,21 @@
   addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); } });
 
   // WhatsApp enquiry
-  const wa = $("wa"), form = $("enquiry");
+  const wa = $("wa"), form = $("enquiry"), waBase = wa.getAttribute("href");   // number comes from site.json
   const update = () => {
     const name = $("n").value.trim(), msg = $("m").value.trim();
-    wa.href = "https://wa.me/919027082856?text=" + encodeURIComponent(`Hi DEVYXINO, ${name ? `I am ${name}. ` : ""}Service: ${$("s").value}. ${msg}`);
+    wa.href = waBase + "?text=" + encodeURIComponent(`Hi DEVYXINO, ${name ? `I am ${name}. ` : ""}Service: ${$("s").value}. ${msg}`);
   };
   form.addEventListener("input", update); form.addEventListener("change", update);
   form.addEventListener("submit", e => e.preventDefault());
   update();
   document.querySelectorAll("[data-service]").forEach(a => a.addEventListener("click", () => { $("s").value = a.dataset.service; update(); }));
 
-  // real content from content.js
-  const data = window.SITE || {};
-  if (data.email) {
-    const href = "mailto:" + data.email;
-    $("contact-actions").append(el("a", { className: "btn ghost", href, textContent: "Email us" }));
-    $("foot-contact").append(el("a", { href, textContent: data.email }));
-  }
-  // social icons become links once their profile URL is filled in content.js
-  document.querySelectorAll("[data-social]").forEach(s => {
-    const href = data.social?.[s.dataset.social];
-    if (!href) return;
-    const a = el("a", { className: s.className, href, target: "_blank", rel: "noopener", title: s.title });
-    a.setAttribute("aria-label", s.title); a.append(...s.childNodes); s.replaceWith(a);
-  });
-  if (data.projects?.length) $("projects").prepend(...data.projects.map(p => el("article", { className: "card" },
-    p.image && el("img", { src: p.image, alt: p.title, loading: "lazy" }),
-    el("h4", { textContent: p.title }), el("p", { textContent: p.summary }),
-    p.url && el("a", { className: "more", href: p.url, textContent: "View project", target: "_blank", rel: "noopener" }))));
-  if (data.testimonials?.length) $("reviews").replaceChildren(...data.testimonials.map(t => el("figure", { className: "card" },
-    el("blockquote", { textContent: t.quote }), el("figcaption", { textContent: [t.name, t.role].filter(Boolean).join(", ") }))));
-
   // projects with more than one screenshot: click the image to see the next one
-  (data.projects || []).forEach((p, i) => {
-    const img = p.images?.length > 1 && $("projects").children[i]?.querySelector("img");
-    if (!img) return;
+  document.querySelectorAll("img[data-images]").forEach(img => {
+    const images = JSON.parse(img.dataset.images);
     let n = 0;
-    const next = () => { img.src = p.images[n = (n + 1) % p.images.length]; };
-    Object.assign(img, { tabIndex: 0, title: "Click for the next screenshot" });
-    img.style.cursor = "pointer";
+    const next = () => { img.src = images[n = (n + 1) % images.length]; };
     img.addEventListener("click", next);
     img.addEventListener("keydown", e => { if (e.key === "Enter") next(); });
   });
@@ -71,10 +48,10 @@
 
   // 3D models load after the page, and are skipped on devices that would struggle
   const net = navigator.connection || {};
-  const skip3D = window.softGPU || matchMedia("(prefers-reduced-motion: reduce)").matches || net.saveData || /2g|3g/.test(net.effectiveType || "") ||
+  const skip3D = device.softGPU || device.calm || net.saveData || /2g|3g/.test(net.effectiveType || "") ||
     (navigator.deviceMemory || 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 2;
-  if (skip3D) return;
+  if (skip3D) return device.no3d("skipped to keep this device fast");
   const load = src => new Promise((ok, no) => document.head.append(el("script", { src, onload: ok, onerror: no })));
-  const start = () => load("js/vendor/three.min.js").then(() => load("js/scene.js")).catch(() => {});
+  const start = () => load(files.three).then(() => load(files.scene)).catch(err => device.no3d("files failed to load", err));
   document.readyState === "complete" ? start() : addEventListener("load", start);
 })();

@@ -2,15 +2,10 @@
 (() => {
   const cv = document.getElementById("bg");
   const opts = { alpha: false, antialias: false, powerPreference: "low-power" };
-  let gl = cv.getContext("webgl", { ...opts, failIfMajorPerformanceCaveat: true });
-  // no graphics hardware: animating on the CPU freezes the page, so draw one still frame instead
-  const slow = !gl;
-  if (!gl) gl = cv.getContext("webgl", opts);
-  if (!gl) return;
-  const info = gl.getExtension("WEBGL_debug_renderer_info");
-  window.softGPU = slow || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
-  const low = matchMedia("(pointer: coarse)").matches || innerWidth <= 900;
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const gl = cv.getContext("webgl", opts);
+  if (!gl) { console.warn("WebGL unavailable: plain background."); return; }
+  const low = device.small;
+  const calm = device.calm;
   const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const fs = `precision mediump float;uniform vec2 r;uniform float t,s;
   float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*4375.85);}
@@ -33,10 +28,12 @@
     }
     gl_FragColor=vec4(c,1.);
   }`;
-  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn("Background shader error:", gl.getShaderInfoLog(o));
+    return o; };
   const pr = gl.createProgram();
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn("Background program error:", gl.getProgramInfoLog(pr)); return; }
   gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
@@ -56,5 +53,5 @@
   };
   size(); draw(0); cv.classList.add("on");
   addEventListener("resize", () => { size(); draw(last); });
-  if (!calm && !window.softGPU) requestAnimationFrame(loop);
+  if (!calm && !device.softGPU) requestAnimationFrame(loop);
 })();

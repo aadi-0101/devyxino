@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DEVYXINO | Website Development &amp; Design for Your Brand</title>
+<meta name="description" content="DEVYXINO offers {{lc_web}} and design for your brand: fast business websites, portfolios and online stores. Free quote on WhatsApp.">
+<meta name="keywords" content="{{lc_web}}, web design India, business website, portfolio website, e-commerce website, responsive website, 3D website, DEVYXINO">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script>
+{{>device.js}}</script>
+<meta name="theme-color" content="#0a0806">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DEVYXINO">
+<meta property="og:title" content="DEVYXINO | Grow your brand beyond limits">
+<meta property="og:description" content="Fast, responsive websites and online stores. Get a free quote.">
+<meta property="og:image" content="{{url}}assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image:alt" content="DEVYXINO - Grow your brand beyond limits">
+<!-- domain-tags -->
+<link rel="canonical" href="{{url}}">
+<meta property="og:url" content="{{url}}">
+<!-- /domain-tags -->
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/3d-king.webp" as="image">
+<style>
+{{>style.css}}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":["LocalBusiness","ProfessionalService"],"name":"DEVYXINO","url":"{{url}}","image":"{{url}}assets/img/og.jpg","sameAs":{{sameAs}},"slogan":"Dream. Create. Grow.","description":"Website design and development: business sites, portfolios and e-commerce stores.","telephone":"+{{phone}}","areaServed":"IN","knowsAbout":["{{svc_web}}","Responsive web design","E-commerce websites"]}
+</script>
+<script src="js/bg.js" defer></script>
+<script>window.scene3d = {{scene3d}};</script>
+<script src="js/main.js" data-three="js/vendor/three.min.js" data-scene="js/scene.js" defer></script>
+<script src="js/effects.js" defer></script>
+{{>analytics.html}}</head>
+<body>
+<div class="loader" id="loader" role="status" aria-label="Loading DEVYXINO">
+  <div class="l-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="{{logoD}}"/><path pathLength="1" d="{{logoArrow}}"/></svg></div>
+  <div class="l-name" aria-hidden="true"><b style="--i:0">D</b><b style="--i:1">E</b><b style="--i:2">V</b><b style="--i:3">Y</b><b style="--i:4">X</b><b style="--i:5">I</b><b style="--i:6">N</b><b style="--i:7">O</b></div>
+  <div class="l-words" aria-hidden="true"><span>Dream.</span><span>Create.</span><span>Grow.</span></div>
+  <div class="l-bar" aria-hidden="true"><i></i></div>
+  <div class="l-pct" aria-hidden="true"><span class="l-num">0</span>%</div>
+</div>
+<script>
+{{>loader.js}}</script>
+{{>symbols.html}}<canvas id="bg" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+{{>header.html}}
+<div id="page">
+<main id="main">
+<section id="home" class="wrap split hero">
+  <div class="glass">
+    <h1>Grow your brand <em>beyond limits</em></h1>
+    <p class="lead">{{svc_web}} and design that turn ideas into impact and help your brand grow.</p>
+    <p class="actions"><a class="btn" href="#contact">Start your project</a><a class="btn ghost" href="#services">See services</a></p>
+  </div>
+  <figure class="model" data-3d="king"><img src="assets/img/3d-king.webp" width="640" height="640" alt="Gold-crowned black chess king on a rock with orbiting light rings" fetchpriority="high"></figure>
+</section>
+
+<section id="services" class="showcase wrap" aria-label="Services">
+  <div class="list">
+    <article id="web"><div class="copy glass"><h2>{{svc_web}}</h2><p>Fast, responsive sites that turn visitors into customers.</p><ul><li>Business and portfolio sites</li><li>E-commerce stores</li><li>3D and animated experiences</li></ul>{{badge_web}}<a class="more" href="#contact" data-service="{{svc_web}}">Get a website quote</a></div><figure class="model" data-3d="web"><img src="assets/img/3d-web.webp" width="640" height="640" alt="3D laptop showing a website" loading="lazy"></figure></article>
+    <article id="marketing"><div class="copy glass"><h2>{{svc_marketing}}</h2><p>Reach the right people and measure what works.</p><ul><li>Social media management</li><li>Paid ads and SEO</li><li>Content strategy</li></ul><h3 class="sub">Platforms we will promote on</h3><ul class="platforms"><li><svg class="ico" fill="url(#igfill)" aria-hidden="true"><use href="#i-instagram"/></svg><span>Instagram</span></li><li><svg class="ico" fill="{{color_facebook}}" aria-hidden="true"><use href="#i-facebook"/></svg><span>Facebook</span></li><li><svg class="ico" fill="{{color_linkedin}}" aria-hidden="true"><use href="#i-linkedin"/></svg><span>LinkedIn</span></li><li><svg class="ico" fill="#FF0000" aria-hidden="true"><use href="#i-youtube"/></svg><span>YouTube</span></li><li><svg class="ico" fill="#4285F4" aria-hidden="true"><use href="#i-googleads"/></svg><span>Google Ads</span></li><li><svg class="ico" fill="#2f8bff" aria-hidden="true"><use href="#i-meta"/></svg><span>Meta Ads</span></li></ul>{{badge_marketing}}</div><figure class="model" data-3d="marketing"><img src="assets/img/3d-marketing.webp" width="640" height="640" alt="3D gold growth bars with a rising arrow" loading="lazy"></figure></article>
+    <article id="video"><div class="copy glass"><h2>{{svc_video}}</h2><p>Short, sharp videos that sell your product.</p><ul><li>Reels and ad cuts</li><li>Motion graphics</li><li>Colour grading and sound</li></ul>{{badge_video}}</div><figure class="model" data-3d="video"><img src="assets/img/3d-video.webp" width="640" height="640" alt="3D gold play button" loading="lazy"></figure></article>
+    <article id="design"><div class="copy glass"><h2>{{svc_design}}</h2><p>Visuals that make your brand easy to remember.</p><ul><li>Logos and brand kits</li><li>Posters and social creatives</li><li>UI mockups</li></ul>{{badge_design}}</div><figure class="model" data-3d="design"><img src="assets/img/3d-design.webp" width="640" height="640" alt="3D gold pen nib" loading="lazy"></figure></article>
+  </div>
+</section>
+
+<section id="process" class="wrap split">
+  <figure class="model" data-3d="process"><img src="assets/img/3d-process.webp" width="640" height="640" alt="Laptop with the DEVYXINO logo and a turning globe" loading="lazy"></figure>
+  <div class="glass">
+    <h2>Your growth, <em>our mission</em></h2>
+    <ol>
+      <li><b>Tell us the goal</b>We reply within {{replyTime}} with a transparent quote.</li>
+      <li><b>Watch it take shape</b>Weekly progress updates and one point of contact.</li>
+      <li><b>Refine and launch</b>Free revisions until the work feels right.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <h2>Real projects <em>and client words</em></h2>
+  <p class="lead">Only genuine work and genuine reviews appear here.</p>
+  <h3>Projects</h3>
+  <div class="cards" id="projects">
+{{projects}}    <article class="card empty"><h4>Your project could be next</h4><p>Client case studies will be added as they are approved for sharing.</p><a class="more" href="#contact">Start a project</a></article>
+  </div>
+  <h3>Testimonials</h3>
+  <div class="cards" id="reviews">
+{{testimonials}}
+  </div>
+</section>
+
+<section id="about" class="wrap split intro">
+  <div class="glass">
+    <h2>Hello, we are <em>DEVYXINO</em></h2>
+    <p class="lead">One studio for {{lc_web}} and design that fits your brand. Scroll, and watch how we think.</p>
+    <ul class="words">
+      <li><span>Dream.</span><p>Tell us where you want your brand to go.</p></li>
+      <li><span>Create.</span><p>We design and build it, with weekly updates as it takes shape.</p></li>
+      <li><span>Grow.</span><p>Launch with confidence and keep improving.</p></li>
+    </ul>
+  </div>
+  <figure class="model" data-3d="logo"><img src="assets/img/3d-logo.webp" width="640" height="640" alt="DEVYXINO logo in gold, spinning on a podium" loading="lazy"></figure>
+  <div class="skills"><h3>Skills behind the work</h3><div class="skill-grid"><div class="card"><h4>{{svc_web}}{{tag_web}}</h4><ul class="chips"><li>HTML, CSS and JavaScript</li><li>Responsive design</li><li>3D web with Three.js</li><li>E-commerce setup</li><li>Deployment and speed</li></ul></div><div class="card"><h4>{{svc_marketing}}{{tag_marketing}}</h4><ul class="chips"><li>Social media management</li><li>Meta Ads and Google Ads</li><li>SEO and keyword research</li><li>Content strategy</li><li>Analytics and reporting</li></ul></div><div class="card"><h4>{{svc_video}}{{tag_video}}</h4><ul class="chips"><li>Reels and ad cuts</li><li>Motion graphics</li><li>Colour grading</li><li>Sound editing</li><li>Scripting and storyboards</li></ul></div><div class="card"><h4>{{svc_design}}{{tag_design}}</h4><ul class="chips"><li>Logo and brand identity</li><li>Posters and social creatives</li><li>Typography and layout</li><li>UI mockups</li></ul></div></div></div>
+</section>
+
+<section id="faq" class="wrap">
+  <h2>{{svc_web}} <em>questions</em></h2>
+  <details class="card faq"><summary>What does {{lc_web}} with DEVYXINO include?</summary><p>We plan, design and build your website, then help you launch it. This covers business websites, portfolio sites, online stores and 3D or animated experiences. Every page is made to work well on phones, tablets and desktop screens, so visitors can read, browse and contact you easily from any device.</p></details>
+  <details class="card faq"><summary>Which type of website is right for my business?</summary><p>A business website suits shops, clinics, coaches and local services that want customers to find and contact them. A portfolio site suits people who want to show their work. An online store suits brands that sell products. Tell us your goal and we will suggest the simplest option that does the job.</p></details>
+  <details class="card faq"><summary>How do I get a quote?</summary><p>Fill in the form below and send it on WhatsApp, or call us. Share what your business does, what you want the website to do and any sites you like. We reply within {{replyTime}} with a transparent quote.</p></details>
+  <details class="card faq"><summary>How will I know the progress of my project?</summary><p>You get one point of contact and weekly progress updates, so you can see the design take shape and share feedback early. We include free revisions until the work feels right.</p></details>
+  <details class="card faq"><summary>What should I keep ready before we start?</summary><p>A logo if you have one, a few photos of your work or products, a short description of your services and your contact details are enough to begin. If something is missing, we will tell you what is needed.</p></details>
+{{soonFaq}}</section>
+
+<section id="contact" class="wrap split">
+  <div class="stack">
+    <h2>Ready to grow <em>your business?</em></h2>
+    <p class="lead">Tell us what you need. We reply within {{replyTime}}.</p>
+    <figure class="model" data-3d="target"><img src="assets/img/3d-target.webp" width="640" height="640" alt="Gold and black target with an arrow, turning on its base" loading="lazy"></figure>
+  </div>
+  <form id="enquiry" class="card glass">
+    <label for="n">Your name</label><input id="n" name="name" autocomplete="name">
+    <label for="s">Service</label><select id="s" name="service">{{serviceOptions}}</select>
+    <label for="m">What do you want to build?</label><textarea id="m" name="message" rows="4"></textarea>
+    <p class="actions" id="contact-actions"><a class="btn" id="wa" href="https://wa.me/{{phone}}" target="_blank" rel="noopener"><svg class="ico" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp"/></svg>Send on WhatsApp</a>{{emailButton}}<a class="btn ghost" href="tel:+{{phone}}">Call us</a></p>
+  </form>
+</section>
+</main>
+
+{{>footer.html}}</div>
+<div id="elastic" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 6 Q50 6 100 6"/></svg><p>Dream. Create. Grow.</p></div>
+<a class="float" href="#contact">Get a free quote</a>
+</body>
+</html>

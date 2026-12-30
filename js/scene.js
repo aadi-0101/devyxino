@@ -1,11 +1,11 @@
 /* All 3D objects. One WebGL renderer draws each visible object and copies it into that slot's 2D canvas,
    so phones only ever hold one 3D context for models. Still images remain if anything fails. */
 (() => {
-  const low = matchMedia("(pointer: coarse)").matches || innerWidth <= 900;
+  const low = device.small;
   const PX = low ? 520 : 880;
   let R;
   try { R = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: low ? "low-power" : "high-performance" }); }
-  catch (e) { return; }
+  catch (err) { device.no3d("WebGL could not start", err); return; }
   R.setSize(PX, PX, false);
   R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.25;
   const V = THREE.Vector2, PI = Math.PI, seg = low ? 48 : 80;
@@ -150,7 +150,7 @@
           text("Grow your brand",48,y+168,62,"#fff",700); text("beyond limits",48,y+238,62,gold,700);
           bar(48,y+270,420,12,"#6f685d"); bar(48,y+296,340,12,"#6f685d"); bar(48,y+338,210,58,gold,29); text("Get a quote",92,y+376,22,"#1a1204");
           bar(600,y+104,376,300,"#1a1612",18); [70,110,150,200,250].forEach((h,i) => bar(636+i*66,y+372-h,40,h,gold,6));
-          ["Websites","Marketing","Promo video","Design"].forEach((t,i) => { bar(48+i*240,y+450,216,150,"#1d1914",14); bar(72+i*240,y+478,42,42,gold,21); text(t,72+i*240,y+570,24,"#eee"); });
+          scene3d.labels.forEach((t,i) => { bar(48+i*240,y+450,216,150,"#1d1914",14); bar(72+i*240,y+478,42,42,gold,21); text(t,72+i*240,y+570,24,"#eee"); });
         }
       });
       scr.wrapT = THREE.RepeatWrapping; scr.repeat.y = .5;
@@ -185,7 +185,7 @@
     },
     process(g) {
       const scr = tex(512,320,(c) => { c.fillStyle = "#0b0907"; c.fillRect(0,0,512,320); const gr = c.createLinearGradient(160,60,360,260); gr.addColorStop(0,"#fff0a8"); gr.addColorStop(.5,"#d99f2b"); gr.addColorStop(1,"#8a5a10");
-        c.strokeStyle = gr; c.lineWidth = 30; c.translate(186,90); c.scale(3.6,3.6); c.lineWidth = 6; c.stroke(new Path2D("M8 5h12c22 0 22 30 0 30H8")); c.stroke(new Path2D("M4 30l20-18m-11 0h11v11")); });
+        c.strokeStyle = gr; c.lineWidth = 30; c.translate(186,90); c.scale(3.6,3.6); c.lineWidth = 6; scene3d.logo.forEach(d => c.stroke(new Path2D(d))); });
       const map = tex(512,256,(c) => { c.fillStyle = "#0d0a07"; c.fillRect(0,0,512,256); c.fillStyle = "#e6ac34";
         for (let y = 20; y < 240; y += 6) for (let x = 0; x < 512; x += 6) if (Math.sin(x*.049+y*.031)+Math.sin(x*.0245-y*.07)+Math.sin(y*.05)>.7) c.fillRect(x,y,3,3); });
       const globe = add(g, ball(1.75), new THREE.MeshStandardMaterial({ map, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: .45, metalness: .5, roughness: .4 }), -1.6,1.6,-4.2);
@@ -235,15 +235,15 @@
     return { el, name: el.dataset["3d"], ctx: cv.getContext("2d"), visible: false };
   });
   let raf = 0, last = 0, slow = 0, dead = false;
-  const stop = () => { dead = true; cancelAnimationFrame(raf); raf = 0; slots.forEach(s => s.el.classList.remove("live")); };
-  const paint = (s, t) => { draw(s.name, t); s.ctx.clearRect(0,0,PX,PX); s.ctx.drawImage(R.domElement, 0, 0); s.el.classList.add("live"); };
+  const stop = reason => { device.no3d(reason); dead = true; cancelAnimationFrame(raf); raf = 0; slots.forEach(s => s.el.classList.remove("live")); };
+  const paint = (s, t) => { draw(s.name, t); s.ctx.clearRect(0,0,PX,PX); s.ctx.drawImage(R.domElement, 0, 0); if (!s.el.classList.contains("live")) { s.el.classList.add("live"); if (s.el.closest(".hero")) document.dispatchEvent(new Event("hero3d")); } };
   const loop = ms => {
     raf = requestAnimationFrame(loop);
     if (ms - last < (low ? 32 : 15)) return;
     const gap = ms - last; last = ms;
     // a device that cannot keep up gets the still images back
     slow = gap > 110 && gap < 1000 ? slow + 1 : Math.max(0, slow - 1);
-    if (slow > 40) return stop();
+    if (slow > 40) return stop("frames too slow on this device");
     slots.forEach(s => s.visible && paint(s, ms/1000));
   };
   const run = () => {
@@ -255,6 +255,6 @@
   slots.forEach(s => io.observe(s.el));
   document.addEventListener("visibilitychange", run);
   addEventListener("pointermove", e => { if (e.pointerType === "mouse") { px = e.clientX/innerWidth - .5; py = e.clientY/innerHeight - .5; } }, { passive: true });
-  R.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); stop(); });
+  R.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); stop("graphics context lost"); });
   window.devyx3d = { snap: (name, t) => { draw(name, t); return R.domElement.toDataURL("image/png"); } };
 })();
